@@ -1,6 +1,6 @@
 const path = require("path");
 const HtmlWebPackPlugin = require("html-webpack-plugin");
-const { watchFile } = require("fs");
+const { type } = require("os");
 
 module.exports = {
     mode: "development",
@@ -12,7 +12,7 @@ module.exports = {
     },
     devtool: "eval-source-map",
     devServer: {
-        watchFiles: ["./src/index.html"]
+        watchFiles: ["./src/index.html"],
     },
     plugins: [
         new HtmlWebPackPlugin({
@@ -27,11 +27,11 @@ module.exports = {
             },
             {
                 test: /\.html$/i,
-                loader: html-loader,
+                loader: "html-loader",
             },
             {
                 test: /\.(png|svg|jpg|jpeg|gif)$/i,
-                use: "asset/resource",
+                type: "asset/resource",
             },
         ],
     }
